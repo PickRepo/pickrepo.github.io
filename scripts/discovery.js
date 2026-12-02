@@ -36,16 +36,18 @@
       viewsLabel: "Keşif listeleri",
       localeGroupLabel: "Arayüz dili",
       toolsLabel: "Proje arama ve filtreleri",
-      heroEyebrow: "GitHub proje keşif atlası",
+      heroEyebrow: "GitHub depoları için bağımsız keşif atlası",
+      heroHeadline: "Açık kaynakta kendine yeni bir rota bul.",
+      heroCurrentLabel: "Şu an gösterilen liste",
+      heroRecordLabel: "Örnek proje",
       heroBrowse: "Projeleri keşfet",
-      heroNote: "Günlük yenileme · Ücretsiz · Hesap gerekmez",
-      heroStatCollections: "Keşif listeleri",
-      heroStatRepositories: "Açık depolar",
-      heroStatGuides: "Kaynaklı rehberler",
-      views: { trending: "Yükselenler", popular: "Popüler", early: "Erken keşif", guides: "Kaynaklı rehberler" },
+      heroNote: "Günlük yenilenir. Puan tercihin bu tarayıcıda kalır.",
+      heroCatalogue: Object.keys(views).length + " keşif listesi, " + Object.keys(repos).length + " herkese açık depo ve " + Object.keys(guideSlugs).length + " kaynaklı rehber.",
+      views: { trending: "Yükselenler", popular: "Popüler", alltime: "Tüm zamanlar", early: "Erken keşif", guides: "Kaynaklı rehberler" },
       viewDescriptions: {
         trending: "Son 7 günde oluşturulan herkese açık depolar; toplam yıldız sayısına göre sıralanır. Haftalık yıldız artışı ölçülmez.",
         popular: "En az 1.000 yıldızlı herkese açık depolar. Yıldız sayısı tek başına kalite göstergesi değildir.",
+        alltime: "PickRepo kataloğundaki herkese açık depolar güncel toplam yıldız sayısına göre sıralanır; tüm GitHub’ı kapsamaz ve yıldız sayısı kalite garantisi değildir.",
         early: "Son 30 günde oluşturulmuş, 10–1.000 yıldız aralığındaki yeni depolar.",
         guides: "PickRepo’nun Türkçe ve İngilizce kaynaklı rehber hazırladığı projeler."
       },
@@ -110,16 +112,18 @@
       viewsLabel: "Discovery lists",
       localeGroupLabel: "Interface language",
       toolsLabel: "Search and filter projects",
-      heroEyebrow: "Open-source repositories, indexed by signal",
+      heroEyebrow: "An independent guide to public GitHub projects.",
+      heroHeadline: "Find your next open-source project.",
+      heroCurrentLabel: "Now showing",
+      heroRecordLabel: "Example project",
       heroBrowse: "Explore projects",
-      heroNote: "Daily refresh · Free · No account",
-      heroStatCollections: "Discovery lists",
-      heroStatRepositories: "Public repositories",
-      heroStatGuides: "Source-based guides",
-      views: { trending: "Trending", popular: "Popular", early: "Early finds", guides: "Source-based guides" },
+      heroNote: "Updated daily. Your score settings stay in this browser.",
+      heroCatalogue: Object.keys(views).length + " discovery lists, " + Object.keys(repos).length + " public repositories and " + Object.keys(guideSlugs).length + " source-based guides.",
+      views: { trending: "Trending", popular: "Popular", alltime: "All-time stars", early: "Early finds", guides: "Source-based guides" },
       viewDescriptions: {
         trending: "Public repositories created in the last 7 days, sorted by total stars. Weekly star growth is not measured.",
         popular: "Public repositories with at least 1,000 stars. Star count alone is not a quality signal.",
+        alltime: "Public repositories in the PickRepo catalogue, sorted by current total stars. This is not a GitHub-wide list, and stars do not guarantee quality.",
         early: "New repositories created in the last 30 days with 10–1,000 stars.",
         guides: "Projects with detailed, bilingual, source-based PickRepo guides."
       },
@@ -182,12 +186,14 @@
   const VIEW_META = {
     trending: { title: { tr: "Yükselenler", en: "Trending" } },
     popular: { title: { tr: "Popüler", en: "Popular" } },
+    alltime: { title: { tr: "En çok yıldız alanlar", en: "Most-starred repositories" } },
     early: { title: { tr: "Erken keşif", en: "Early finds" } },
     guides: { title: { tr: "Kaynaklı rehberler", en: "Source-based guides" } }
   };
   const VIEW_DESCRIPTIONS = {
     trending: { tr: TEXT.tr.viewDescriptions.trending, en: TEXT.en.viewDescriptions.trending },
     popular: { tr: TEXT.tr.viewDescriptions.popular, en: TEXT.en.viewDescriptions.popular },
+    alltime: { tr: TEXT.tr.viewDescriptions.alltime, en: TEXT.en.viewDescriptions.alltime },
     early: { tr: TEXT.tr.viewDescriptions.early, en: TEXT.en.viewDescriptions.early },
     guides: { tr: TEXT.tr.viewDescriptions.guides, en: TEXT.en.viewDescriptions.guides }
   };
@@ -583,11 +589,12 @@
       localeLabel: t.localeLabel,
       skipLink: t.skipLink,
       heroEyebrow: t.heroEyebrow,
+      heroHeadline: t.heroHeadline,
+      heroCurrentLabel: t.heroCurrentLabel,
+      heroRecordLabel: t.heroRecordLabel,
       heroBrowse: t.heroBrowse,
       heroNote: t.heroNote,
-      heroStatCollections: t.heroStatCollections,
-      heroStatRepositories: t.heroStatRepositories,
-      heroStatGuides: t.heroStatGuides,
+      heroCatalogue: t.heroCatalogue,
       searchLabel: t.searchLabel,
       languageLabel: t.languageLabel,
       topicLabel: t.topicLabel,
@@ -646,6 +653,7 @@
       button.classList.toggle("current", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    if (view === "alltime" && sortSelect) sortSelect.value = "stars";
     if (languageSelect) languageSelect.value = "all";
     if (topicSelect) topicSelect.value = "all";
     refreshFilterOptions();
