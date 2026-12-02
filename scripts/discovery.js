@@ -31,12 +31,17 @@
   const TEXT = {
     tr: {
       localeLabel: "Dil",
-      heroEyebrow: "Açık kaynak dünyasına yeni bir bakış",
+      skipLink: "Ana içeriğe geç",
+      mainNavLabel: "Ana menü",
+      viewsLabel: "Keşif listeleri",
+      localeGroupLabel: "Arayüz dili",
+      toolsLabel: "Proje arama ve filtreleri",
+      heroEyebrow: "GitHub proje keşif atlası",
       heroBrowse: "Projeleri keşfet",
-      heroNote: "Her gün yenilenir · Ücretsiz · Hesap gerekmez",
-      heroStatCollections: "Keşif listesi",
-      heroStatRepositories: "Açık repo",
-      heroStatGuides: "Kaynaklı rehber",
+      heroNote: "Günlük yenileme · Ücretsiz · Hesap gerekmez",
+      heroStatCollections: "Keşif listeleri",
+      heroStatRepositories: "Açık depolar",
+      heroStatGuides: "Kaynaklı rehberler",
       views: { trending: "Yükselenler", popular: "Popüler", early: "Erken keşif", guides: "Kaynaklı rehberler" },
       viewDescriptions: {
         trending: "Son 7 günde oluşturulan herkese açık depolar; toplam yıldız sayısına göre sıralanır. Haftalık yıldız artışı ölçülmez.",
@@ -100,9 +105,14 @@
     },
     en: {
       localeLabel: "Language",
-      heroEyebrow: "A fresh lens on open source",
+      skipLink: "Skip to main content",
+      mainNavLabel: "Main menu",
+      viewsLabel: "Discovery lists",
+      localeGroupLabel: "Interface language",
+      toolsLabel: "Search and filter projects",
+      heroEyebrow: "Open-source repositories, indexed by signal",
       heroBrowse: "Explore projects",
-      heroNote: "Updated daily · Free · No account",
+      heroNote: "Daily refresh · Free · No account",
       heroStatCollections: "Discovery lists",
       heroStatRepositories: "Public repositories",
       heroStatGuides: "Source-based guides",
@@ -181,6 +191,24 @@
     early: { tr: TEXT.tr.viewDescriptions.early, en: TEXT.en.viewDescriptions.early },
     guides: { tr: TEXT.tr.viewDescriptions.guides, en: TEXT.en.viewDescriptions.guides }
   };
+
+  function syncPageMeta() {
+    const currentTitle = (VIEW_META[activeView]?.title?.[activeLocale] || "PickRepo") + " · PickRepo";
+    const currentDescription = VIEW_DESCRIPTIONS[activeView]?.[activeLocale] || "";
+    document.title = currentTitle;
+    const titleNode = document.getElementById("documentTitle");
+    if (titleNode) titleNode.textContent = currentTitle;
+    ["ogTitle", "twitterTitle"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.setAttribute("content", currentTitle);
+    });
+    ["metaDescription", "ogDescription", "twitterDescription"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.setAttribute("content", currentDescription);
+    });
+    const localeNode = document.querySelector('meta[property="og:locale"]');
+    if (localeNode) localeNode.setAttribute("content", activeLocale === "en" ? "en_US" : "tr_TR");
+  }
 
   const list = document.getElementById("repoList");
   const searchInput = document.getElementById("searchInput");
@@ -553,6 +581,7 @@
     if (document.documentElement) document.documentElement.lang = activeLocale;
     const ids = {
       localeLabel: t.localeLabel,
+      skipLink: t.skipLink,
       heroEyebrow: t.heroEyebrow,
       heroBrowse: t.heroBrowse,
       heroNote: t.heroNote,
@@ -585,6 +614,10 @@
       const element = document.getElementById(id);
       if (element) element.textContent = value;
     });
+    [["mainNav", t.mainNavLabel], ["viewNav", t.viewsLabel], ["localeSwitch", t.localeGroupLabel], ["discoveryTools", t.toolsLabel]].forEach(([id, label]) => {
+      const element = document.getElementById(id);
+      if (element) element.setAttribute("aria-label", label);
+    });
     if (searchInput) searchInput.placeholder = t.searchPlaceholder;
     localeButtons.forEach((button) => {
       const active = button.dataset.locale === activeLocale;
@@ -595,6 +628,7 @@
     const meta = VIEW_META[activeView];
     if (titleNode && meta) titleNode.textContent = meta.title[activeLocale];
     if (descriptionNode) descriptionNode.textContent = VIEW_DESCRIPTIONS[activeView][activeLocale];
+    syncPageMeta();
     refreshFilterOptions();
     updateWeightsUI();
     render();
@@ -606,6 +640,7 @@
     const meta = VIEW_META[view];
     if (titleNode) titleNode.textContent = meta.title[activeLocale];
     if (descriptionNode) descriptionNode.textContent = VIEW_DESCRIPTIONS[view][activeLocale];
+    syncPageMeta();
     viewButtons.forEach((button) => {
       const active = button.dataset.view === view;
       button.classList.toggle("current", active);

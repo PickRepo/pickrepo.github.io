@@ -279,6 +279,120 @@ footer a:hover{color:var(--gold)}
 @media(max-width:760px){.home-page .page-heading{min-height:0;padding:40px 30px 27px}.home-page .page-heading::after{right:-10%;top:40%;opacity:.75}.hero-metrics{gap:24px}.hero-metric{min-width:0}.project-card-content{grid-template-columns:190px minmax(0,1fr);gap:16px}.project-visual{width:190px}.project-visual>img,.project-visual-art{height:130px}}
 @media(max-width:560px){.site-header{padding:11px 16px;gap:10px}.site-header .brand{font-size:14px}.site-header .brand img{width:27px;height:27px}.nav{gap:3px}.nav a{padding:7px 8px;font-size:9px;letter-spacing:.08em}.home-page .atlas-layout{width:calc(100% - 28px)}.home-page .page-heading{margin:18px 0 17px;padding:31px 22px 24px}.home-page .page-heading h1{font-size:clamp(42px,13vw,61px)}.home-page .page-heading p{font-size:14px}.hero-eyebrow{font-size:9px;letter-spacing:.13em}.hero-actions{gap:12px;margin-top:19px}.hero-note{font-size:9px}.hero-metrics{gap:14px;margin-top:23px;padding-top:16px}.hero-metric strong{font-size:23px}.hero-metric span{font-size:8px;letter-spacing:.06em}.home-page .view-language-row{align-items:flex-start}.view-switcher{gap:5px}.view-switcher button{padding:8px 9px;font-size:10px}.locale-switch{margin:0}.discovery-tools{padding:13px}.search-filter-grid{grid-template-columns:1fr}.search-filter-grid .search-field{grid-column:auto}.project-card{padding:14px}.project-card-top{grid-template-columns:44px minmax(0,1fr);gap:10px}.rank-number{width:44px;height:44px;font-size:23px}.project-title{font-size:17px}.project-score{grid-column:2;justify-self:start;text-align:left;min-width:100px}.project-card-content{grid-template-columns:1fr;gap:9px;margin-top:10px}.project-visual{width:min(100%,360px)}.project-visual>img,.project-visual-art{height:170px}.project-description{font-size:13px}.project-meta{font-size:11px}.sponsor{padding:12px}.guide-head h1{font-size:21px}}
 """
+# Awwwards-inspired refinement for PickRepo's static signal-atlas concept.
+CSS += r"""
+:root{--paper:#F7F3EA;--paper-ink:#1A1517;--paper-muted:#4A3B25;--gold:#EECB96;--signal-line:#594933}
+.skip-link{position:fixed;z-index:1000;top:12px;left:12px;transform:translateY(-160%);padding:12px 16px;border:1px solid #594933;border-radius:2px;background:#EECB96;color:#1A1517;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link:focus-visible{transform:translateY(0);outline:3px solid #F7F3EA;outline-offset:3px}
+:where(a,button,input,select,summary):focus-visible{outline:2px solid #EECB96;outline-offset:3px}
+.site-header .brand-link{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.nav a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+.nav a[aria-current="page"]{color:#EECB96}
+.nav a:not(:last-child)::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:1px;background:#EECB96;transform:scaleX(0);transform-origin:left;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+.nav a:not(:last-child):hover::after,.nav a:not(:last-child)[aria-current="page"]::after,.nav a:not(:last-child):focus-visible::after{transform:scaleX(1)}
+.home-page .page-heading::after{display:none}
+.hero-signal-map{position:absolute;z-index:0;right:clamp(16px,5.5vw,86px);top:50%;width:clamp(250px,34vw,400px);aspect-ratio:1;transform:translateY(-50%);opacity:.72;pointer-events:none}
+.hero-signal-map svg{display:block;width:100%;height:100%;overflow:visible}
+.hero-signal-map svg circle,.hero-signal-map svg path{fill:none;stroke:#EECB96;stroke-width:1;stroke-opacity:.16}
+.hero-signal-map svg .signal-dots{stroke-dasharray:2 9;stroke-opacity:.25}
+.hero-signal-map svg .signal-crosshair{stroke-opacity:.08}
+.hero-signal-map svg .signal-sweep{stroke:#EECB96;stroke-opacity:.48}
+.hero-signal-map svg .signal-point{fill:#EECB96;stroke:none}
+.hero-signal-map svg .signal-point-light{fill:#F7DEBB}
+.hero-signal-map svg .signal-point-muted{fill:#B39264}
+.hero-signal-map svg .signal-center{fill:#F7DEBB;stroke:none}
+.hero-map-caption{position:absolute;right:12%;bottom:12%;display:grid;gap:4px;color:#AE9877;font-size:9px;font-weight:750;letter-spacing:.16em;text-align:right}
+.hero-content,.hero-metrics{z-index:1}
+.hero-eyebrow{font-size:11px;letter-spacing:.16em}
+.home-page .page-heading p{font-size:17px;line-height:1.6}
+.hero-note{font-size:11px;color:#C3B28F}
+.hero-metric span{font-size:10px}
+.view-switcher button{min-height:42px}
+.locale-switch button{min-width:36px;min-height:36px}
+.discovery-tools{padding:18px 20px}
+.form-field label{font-size:11px}
+.form-input,.form-select{min-height:44px;font-size:14px}
+.score-panel summary{display:flex;align-items:center;min-height:42px}
+.weight-control label,.weight-control output{font-size:13px}
+.reset-weights{min-height:42px}
+.source-description-label{color:#4A3B25;font-size:11px;letter-spacing:.06em}
+.project-description{color:#28231E;font-size:15px;line-height:1.58}
+.topic-chip{background:#E4C9A5;color:#4A3B25}
+.project-meta{color:#4A3B25}
+.project-meta .star{color:#1A1517}
+.project-meta .star-icon{color:#80612F}
+.project-score small{color:#4A3B25}
+.project-visual figcaption{color:#4A3B25;font-size:11px}
+.project-visual figcaption a{color:#4A3B25;text-decoration:underline;text-underline-offset:3px}
+.project-visual-art{background:linear-gradient(135deg,#F7DEBB,#E4C9A5)}
+.art-orbit{background:rgba(179,146,100,.28)}
+.art-window{border-color:#B39264;background:#F7F3EA}
+.art-window-bar{border-bottom-color:#D4C4A7}
+.art-window-bar i{background:#B39264}
+.art-glyph{border-radius:2px;background:#EECB96;color:#1A1517}
+.art-lines i{background:#AE9877}
+.art-caption{color:#4A3B25}
+.localized-explainer h3,.detail-facts strong,.details-body h3{color:#4A3B25}
+.project-details summary{color:#4A3B25}
+.project-title a{display:inline-block;position:relative;background-image:linear-gradient(#B39264,#B39264);background-size:0 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .24s cubic-bezier(.2,.7,.2,1),color .18s ease,transform .18s ease}
+.project-title a:hover,.project-title a:focus-visible{background-size:100% 1.5px;transform:translateX(2px)}
+.project-card{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,border-color .22s ease}
+.project-card:hover,.project-card:focus-within{border-color:#B39264;box-shadow:0 18px 38px rgba(0,0,0,.22)}
+.project-card:hover{transform:translateY(-2px)}
+.project-visual img{transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover .project-visual img,.project-card:focus-within .project-visual img{transform:scale(1.025)}
+.hero-cta::after{display:inline-block;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+.hero-cta:hover::after{transform:translate(3px,3px)}
+.project-actions .btn,.detail-actions a{min-height:40px;align-items:center}
+.project-card :where(a,button,input,select,summary):focus-visible,.guide-section :where(a,button,input,select,summary):focus-visible{outline-color:#594933;outline-offset:3px}
+.skip-link:focus-visible{outline-color:#F7F3EA}
+@media(max-width:900px){.atlas-layout main{order:1}.atlas-layout .sidebar{order:2}}
+@media(max-width:760px){
+  .hero-signal-map{top:33%;right:-34px;width:250px;opacity:.26}
+  .home-page .page-heading p{font-size:15px}
+  .hero-map-caption{display:none}
+  .project-card-content{grid-template-columns:190px minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .nav a{min-height:40px;padding:6px 8px;font-size:10px;letter-spacing:.07em}
+  .home-page .page-heading{position:relative}
+  .hero-signal-map{top:28%;right:-56px;width:228px;opacity:.22}
+  .home-page .page-heading p{font-size:14px;line-height:1.55}
+  .hero-eyebrow{font-size:10px;letter-spacing:.12em}
+  .hero-note{font-size:10px}
+  .hero-metric span{font-size:9px;letter-spacing:.06em}
+  .view-switcher button{min-height:42px;padding:8px 10px;font-size:11px}
+  .discovery-tools{padding:14px}
+  .project-card-content{grid-template-columns:minmax(0,1fr)}
+  .project-card-content .project-visual{width:100%;min-width:0}
+  .project-description{font-size:14px}
+  .project-visual figcaption{font-size:10px}
+}
+.guides-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:18px}
+.guides-page-heading h1{margin:0 0 5px;color:#F8F3EA;font-size:clamp(30px,4vw,46px);letter-spacing:-.045em}
+.guides-page-heading p{margin:0;color:#C6B9A4;font-size:15px;line-height:1.5}
+.guides-page-heading .locale-switch{margin:0;flex-shrink:0}
+.guide-index-row{align-items:center;border:1px solid #E6D9C5;border-radius:3px;background:#F7F3EA;color:#1A1517;box-shadow:0 12px 28px rgba(0,0,0,.14);transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s ease,box-shadow .22s ease}
+.guide-index-row:hover,.guide-index-row:focus-within{transform:translateY(-2px);border-color:#B39264;box-shadow:0 18px 34px rgba(0,0,0,.2)}
+.guide-index-row .pos{width:7px;height:7px;min-width:7px;padding:0;margin:7px 0 0 3px;border-radius:50%;background:#B39264;font-size:0;line-height:0}
+.guide-index-row .main{min-width:0}
+.guide-row-kicker{margin:0 0 8px;color:#785C34;font-size:10px;font-weight:750;letter-spacing:.16em}
+.guide-index-row .title{margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.32;font-weight:750;letter-spacing:-.02em}
+.guide-index-row .main h2.title a{color:#1A1517;background-image:linear-gradient(#B39264,#B39264);background-size:0 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .24s ease,transform .2s ease}
+.guide-index-row .title a:hover,.guide-index-row .title a:focus-visible{background-size:100% 1.5px;transform:translateX(2px)}
+.guide-index-row .desc{margin-top:8px;color:#4A3B25;line-height:1.55}
+.guide-index-row .right{flex-shrink:0}
+.guide-index-row .right{color:#1A1517}
+@media(max-width:560px){.guides-page-heading{align-items:flex-start;display:grid;gap:12px}.guide-index-row{align-items:flex-start;flex-wrap:wrap;padding:18px}.guide-index-row .pos{display:none}.guide-index-row .main{flex:1 1 100%}.guide-index-row .right{margin-left:0;text-align:left}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .project-card:hover{transform:none}
+  .project-card:hover .project-visual img,.project-card:focus-within .project-visual img{transform:none}
+  .project-title a:hover,.project-title a:focus-visible{transform:none}
+}
+"""
+
 # Keep the generated home-page stylesheet in sync with this build source.
 (SITE / 'styles.css').write_text(CSS, encoding='utf-8')
 
@@ -299,30 +413,51 @@ def page_path(path):
     return BASE_URL + path
 
 
-def head_tags(title, description, css='/styles.css?v=4', canonical=None, og_type='website'):
+def head_tags(title, description, css='/styles.css?v=6', canonical=None, og_type='website'):
     canon = canonical or page_path('/')
+    schema = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "PickRepo",
+        "url": BASE_URL,
+        "description": description,
+    }, ensure_ascii=False).replace("</", "<\\/")
     return f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{esc(description)}">
-<title>{esc(title)} · PickRepo</title>
+<meta name="theme-color" content="#1A1517">
+<meta name="description" id="metaDescription" content="{esc(description)}">
+<title id="documentTitle">{esc(title)} · PickRepo</title>
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="PickRepo">
-<meta property="og:title" content="{esc(title)} · PickRepo">
-<meta property="og:description" content="{esc(description)}">
+<meta property="og:title" id="ogTitle" content="{esc(title)} · PickRepo">
+<meta property="og:description" id="ogDescription" content="{esc(description)}">
 <meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{page_path('/assets/icon.svg')}">
+<meta property="og:image" content="{page_path('/assets/og-pickrepo.png')}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PickRepo open-source discovery index">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" id="twitterTitle" content="{esc(title)} · PickRepo">
+<meta name="twitter:description" id="twitterDescription" content="{esc(description)}">
 <link rel="stylesheet" href="{css}">
+<script type="application/ld+json">{schema}</script>
 </head><body>'''
 
 
-def shell(body_html, title, description, css='/styles.css?v=4', canonical=None, extra_script=''):
+def shell(body_html, title, description, css='/styles.css?v=6', canonical=None, extra_script=''):
+    current_path = canonical or page_path('/')
+    nav_discover_current = ' aria-current="page"' if current_path == page_path('/') else ''
+    nav_guides_current = ' aria-current="page"' if current_path.endswith('/guides.html') or '/guide/' in current_path else ''
     return head_tags(title, description, css, canonical) + f'''
-<header class="site-header"><div class="brand"><a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit"><img src="/assets/icon.svg" alt="PickRepo logosu">PickRepo</a></div>
-<nav class="nav"><a id="navDiscover" href="/">Keşfet</a><a id="navGuides" href="/guides.html">Rehberler</a></nav></header>
-<div class="atlas-layout"><aside class="sidebar" aria-label="Site navigasyonu"><div class="sidebar-heading"><span class="sidebar-eyebrow">PickRepo</span><h2 id="sidebarTitle">Keşfet</h2></div>
-<nav class="sidebar-links"><a id="sidebarDiscover" href="/">↗ Projeleri keşfet</a><a id="sidebarGuides" href="/guides.html">▤ Kaynaklı rehberler</a></nav></aside>
-<main>{body_html}</main></div>
+<a class="skip-link" href="#mainContent" id="skipLink">Ana içeriğe geç</a>
+<header class="site-header"><div class="brand"><a href="/" class="brand-link"><img src="/assets/icon.svg" alt="" aria-hidden="true">PickRepo</a></div>
+<nav class="nav" id="mainNav" aria-label="Ana menü"><a id="navDiscover" href="/"{nav_discover_current}>Keşfet</a><a id="navGuides" href="/guides.html"{nav_guides_current}>Rehberler</a></nav></header>
+<div class="atlas-layout"><aside class="sidebar" id="mainSidebar" aria-label="Site navigasyonu"><div class="sidebar-heading"><span class="sidebar-eyebrow">PickRepo</span><h2 id="sidebarTitle">Keşfet</h2></div>
+<nav class="sidebar-links" id="sidebarNav" aria-label="Keşif bağlantıları"><a id="sidebarDiscover" href="/">↗ Projeleri keşfet</a><a id="sidebarGuides" href="/guides.html">▤ Kaynaklı rehberler</a></nav></aside>
+<main id="mainContent" tabindex="-1">{body_html}</main></div>
 <footer><div class="brand">PickRepo</div><span id="footerNote">GitHub ile bağlantılı olmayan bağımsız bir keşif aracı.</span><a id="footerSponsor" href="/sponsor.html">Sponsor olun</a><a id="footerPrivacy" href="/privacy.html">Gizlilik</a><a id="footerTerms" href="/terms.html">Kullanım koşulları</a></footer>
 {extra_script}
 </body></html>'''
@@ -418,22 +553,22 @@ view_buttons = ''.join(
     for view, label in [('trending', 'Yükselenler'), ('popular', 'Popüler'), ('early', 'Erken keşif'), ('guides', 'Kaynaklı rehberler')]
 )
 weight_fields = '''
-<div class="weight-control"><label id="weightLabelRelevance" for="weightRelevance">Arama ve konu uyumu</label><output id="weightOutRelevance">30%</output><input id="weightRelevance" type="range" min="0" max="100" value="30"></div>
-<div class="weight-control"><label id="weightLabelActivity" for="weightActivity">Yakın tarihli güncelleme</label><output id="weightOutActivity">25%</output><input id="weightActivity" type="range" min="0" max="100" value="25"></div>
-<div class="weight-control"><label id="weightLabelCommunity" for="weightCommunity">Yıldız ve fork topluluğu</label><output id="weightOutCommunity">20%</output><input id="weightCommunity" type="range" min="0" max="100" value="20"></div>
-<div class="weight-control"><label id="weightLabelRecency" for="weightRecency">Projenin yeniliği</label><output id="weightOutRecency">15%</output><input id="weightRecency" type="range" min="0" max="100" value="15"></div>
-<div class="weight-control"><label id="weightLabelContext" for="weightContext">Proje bilgilerinin doluluğu</label><output id="weightOutContext">10%</output><input id="weightContext" type="range" min="0" max="100" value="10"></div>'''
+<div class="weight-control"><label id="weightLabelRelevance" for="weightRelevance">Arama ve konu uyumu</label><output id="weightOutRelevance" for="weightRelevance">30%</output><input id="weightRelevance" type="range" min="0" max="100" value="30" aria-describedby="weightOutRelevance"></div>
+<div class="weight-control"><label id="weightLabelActivity" for="weightActivity">Yakın tarihli güncelleme</label><output id="weightOutActivity" for="weightActivity">25%</output><input id="weightActivity" type="range" min="0" max="100" value="25" aria-describedby="weightOutActivity"></div>
+<div class="weight-control"><label id="weightLabelCommunity" for="weightCommunity">Yıldız ve fork topluluğu</label><output id="weightOutCommunity" for="weightCommunity">20%</output><input id="weightCommunity" type="range" min="0" max="100" value="20" aria-describedby="weightOutCommunity"></div>
+<div class="weight-control"><label id="weightLabelRecency" for="weightRecency">Projenin yeniliği</label><output id="weightOutRecency" for="weightRecency">15%</output><input id="weightRecency" type="range" min="0" max="100" value="15" aria-describedby="weightOutRecency"></div>
+<div class="weight-control"><label id="weightLabelContext" for="weightContext">Proje bilgilerinin doluluğu</label><output id="weightOutContext" for="weightContext">10%</output><input id="weightContext" type="range" min="0" max="100" value="10" aria-describedby="weightOutContext"></div>'''
 index_body = (
-    '<section class="page-heading"><div class="hero-content"><div class="hero-eyebrow"><span class="hero-dot" aria-hidden="true"></span><span id="heroEyebrow">Açık kaynak dünyasına yeni bir bakış</span></div><h1 id="pageTitle">Yükselenler</h1><p id="pageDescription">Son 7 günde oluşturulan herkese açık depolar; toplam yıldız sayısına göre sıralanır. Haftalık yıldız artışı ölçülmez.</p><div class="hero-actions"><a class="hero-cta" id="heroBrowse" href="#repoList">Projeleri keşfet</a><span class="hero-note" id="heroNote">Her gün yenilenir · Ücretsiz · Hesap gerekmez</span></div></div><div class="hero-metrics"><div class="hero-metric"><strong>' + str(len(VIEWS)) + '</strong><span id="heroStatCollections">Keşif listesi</span></div><div class="hero-metric"><strong>' + f'{len(REPOS):,}' + '</strong><span id="heroStatRepositories">Açık repo</span></div><div class="hero-metric"><strong>' + str(len(GUIDES)) + '</strong><span id="heroStatGuides">Kaynaklı rehber</span></div></div></section>' +
-    '<div class="view-language-row"><nav class="view-switcher" aria-label="Keşif listeleri">' + view_buttons + '</nav>'
-    '<div class="locale-switch" role="group" aria-label="Arayüz dili"><span id="localeLabel">Dil</span><button id="localeTr" type="button" data-locale="tr" aria-pressed="true">TR</button><button id="localeEn" type="button" data-locale="en" aria-pressed="false">EN</button></div></div>'
-    '<section class="discovery-tools" aria-label="Proje arama ve filtreleri">'
+    '<section class="page-heading"><div class="hero-signal-map" aria-hidden="true"><svg viewBox="0 0 420 420" focusable="false"><circle cx="210" cy="210" r="190"/><circle cx="210" cy="210" r="145" class="signal-dots"/><circle cx="210" cy="210" r="92"/><path d="M20 210h380M210 20v380M76 76l268 268M344 76 76 344" class="signal-crosshair"/><path d="M210 210 343 82" class="signal-sweep"/><circle cx="108" cy="109" r="6" class="signal-point"/><circle cx="315" cy="174" r="5" class="signal-point signal-point-light"/><circle cx="247" cy="331" r="7" class="signal-point signal-point-muted"/><circle cx="210" cy="210" r="4" class="signal-center"/></svg><div class="hero-map-caption"><span>OPEN SOURCE</span><span>INDEX / 01</span></div></div><div class="hero-content"><div class="hero-eyebrow"><span class="hero-dot" aria-hidden="true"></span><span id="heroEyebrow">GitHub proje keşif atlası</span></div><h1 id="pageTitle">Yükselenler</h1><p id="pageDescription">Son 7 günde oluşturulan herkese açık depolar; toplam yıldız sayısına göre sıralanır. Haftalık yıldız artışı ölçülmez.</p><div class="hero-actions"><a class="hero-cta" id="heroBrowse" href="#repoList">Projeleri keşfet</a><span class="hero-note" id="heroNote">Günlük yenileme · Ücretsiz · Hesap gerekmez</span></div></div><div class="hero-metrics"><div class="hero-metric"><strong>' + str(len(VIEWS)) + '</strong><span id="heroStatCollections">Liste</span></div><div class="hero-metric"><strong>' + f'{len(REPOS):,}' + '</strong><span id="heroStatRepositories">Açık depo</span></div><div class="hero-metric"><strong>' + str(len(GUIDES)) + '</strong><span id="heroStatGuides">Rehber</span></div></div></section>' +
+    '<div class="view-language-row"><nav class="view-switcher" id="viewNav" aria-label="Keşif listeleri">' + view_buttons + '</nav>'
+    '<div class="locale-switch" id="localeSwitch" role="group" aria-label="Arayüz dili"><span id="localeLabel">Dil</span><button id="localeTr" type="button" data-locale="tr" aria-pressed="true">TR</button><button id="localeEn" type="button" data-locale="en" aria-pressed="false">EN</button></div></div>'
+    '<section class="discovery-tools" id="discoveryTools" aria-label="Proje arama ve filtreleri">'
     '<div class="search-filter-grid">'
     '<div class="form-field search-field"><label id="searchLabel" for="searchInput">Proje ara</label><input class="form-input" type="search" id="searchInput" placeholder="Ad, açıklama veya GitHub konusu" autocomplete="off"></div>'
     '<div class="form-field"><label id="languageLabel" for="langSelect">Programlama dili</label><select class="form-select" id="langSelect"><option value="all">Tüm diller</option></select></div>'
     '<div class="form-field"><label id="topicLabel" for="topicSelect">GitHub konusu</label><select class="form-select" id="topicSelect"><option value="all">Tüm konular</option></select></div>'
     '<div class="form-field"><label id="sortLabel" for="sortSelect">Sıralama</label><select class="form-select" id="sortSelect"><option id="sortMatch" value="match">PickRepo keşif puanı</option><option id="sortStars" value="stars" selected>En çok yıldız</option><option id="sortUpdated" value="updated">Son güncellenen</option><option id="sortCreated" value="created">En yeni oluşturulan</option></select></div>'
-    '</div><p class="result-count" id="resultCount" aria-live="polite">50 proje</p>'
+    '</div><p class="result-count" id="resultCount" role="status" aria-live="polite" aria-atomic="true">50 proje</p>'
     '<details class="score-panel"><summary id="scoreSummary">Keşif puanını kişiselleştir · nasıl hesaplanıyor?</summary>'
     '<p class="score-panel-intro" id="scoreIntro">Ağırlıkları değiştirince sıralama tarayıcınızda yenilenir. Yüzdeler otomatik olarak 100’e tamamlanır; tercih kaydedilmez.</p>'
     '<div class="weight-grid">' + weight_fields + '</div><p class="weight-note" id="weightTotal">Puan: arama uyumu, güncellik, yıldız/fork sayısı, proje yaşı ve bilgi doluluğu.</p>'
@@ -472,7 +607,7 @@ index_html = shell(
     'Keşfet',
     'GitHub projelerini arayın, filtreleyin ve GitHub verilerine dayalı keşif puanını kendi tercihlerinize göre ayarlayın.',
     canonical=page_path('/'),
-    extra_script=cat_script + '<script src="/discovery.js?v=4" defer></script>')
+    extra_script=cat_script + '<script src="/discovery.js?v=6" defer></script>')
 index_html = index_html.replace('<body>', '<body class="home-page">', 1)
 (SITE / 'index.html').write_text(index_html, encoding='utf-8')
 
@@ -482,9 +617,7 @@ def guide_body(name, lang):
     g = GUIDES[name]
     t = g[lang]
     sources = g.get('sources', []) or []
-    gh_url = 'https://github.com/' + name
     title = t.get('what') or name
-    guide_label = 'Kaynaklı rehber' if lang == 'tr' else 'Source-based guide'
     what_heading = 'Nedir?' if lang == 'tr' else 'What is it?'
     use_heading = 'Ne işe yarar?' if lang == 'tr' else 'What is it useful for?'
     how_heading = 'Nasıl kullanılır?' if lang == 'tr' else 'How do you use it?'
@@ -496,8 +629,6 @@ def guide_body(name, lang):
     success_heading = 'Başarı işareti' if lang == 'tr' else 'Success check'
     help_heading = 'Takılırsan' if lang == 'tr' else 'If something goes wrong'
     install_note = 'Aşağıdaki adımlar kaynaklardan derlenmiştir; bu sitede kurulup denenmemiştir.' if lang == 'tr' else 'The steps below are based on the sources; installation was not tested on this site.'
-    header = f'''<div class="guide-head"><div class="guide-brand"><span class="guide-eyebrow">{guide_label}</span><h1>{esc(title)}</h1></div>
-<a class="gh-btn" href="{gh_url}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>'''
     first_use = t.get('firstUse') or t.get('example') or t.get('use', '')
     body = f'''<section class="guide-section"><h2>{what_heading}</h2><p>{esc(t.get("what", ""))}</p></section>
 <section class="guide-section"><h2>{use_heading}</h2><p>{esc(t.get("use", ""))}</p></section>
@@ -545,7 +676,7 @@ def guide_body(name, lang):
         ],
     }
     body += f'<script type="application/ld+json">{json.dumps(faq_schema, ensure_ascii=False)}</script>'
-    return header + f'<div class="guide-body">{body}</div>', title
+    return f'<div class="guide-body">{body}</div>', title
 
 
 GUIDE_CSS = CSS + '''
@@ -578,11 +709,18 @@ GUIDE_CSS += r"""
 .guide-section a{color:#765D38;text-decoration:underline;text-underline-offset:3px}
 .guide-section pre{background:#211B1C;border-color:#5D4C37;color:#F7F3EA;border-radius:2px}
 .guide-section pre code{color:#F7F3EA}
-.guide-section .small{color:#7C705E}
+.guide-section .small{color:#4A3B25}
 #langTrBtn,#langEnBtn{border-color:#806D50;border-radius:2px;background:#211B1C;color:#F7DEBB}
 .current-lang{border-color:#EECB96!important;background:#EECB96!important;color:#1A1517!important}
 .lang-wrap{border-top:1px solid rgba(238,203,150,.16);padding-top:15px}
 @media(max-width:560px){.guide-head{padding:22px 19px}.guide-section{padding:15px 16px}}
+.guide-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.guide-head-actions .locale-switch{margin:0;padding:3px}
+.guide-head-actions .locale-switch span{font-size:10px;letter-spacing:.08em}
+.guide-head-actions #langTrBtn,.guide-head-actions #langEnBtn{min-width:38px;min-height:38px;padding:6px 9px;font-size:11px;font-weight:800}
+.guide-head-actions .gh-btn{min-height:40px}
+[data-locale-copy][hidden]{display:none!important}
+@media(max-width:760px){.guide-head{align-items:flex-start}.guide-head-actions{justify-content:flex-start;width:100%}}
 """
 (SITE / 'styles').mkdir(exist_ok=True)
 (SITE / 'styles' / 'guide.css').write_text(GUIDE_CSS, encoding='utf-8')
@@ -598,24 +736,92 @@ def guide_page(name):
         parts[lang] = body_html
         titles[lang] = title
         descriptions[lang] = t.get('what', '') if (t := g[lang]) else ''
+    gh_url = 'https://github.com/' + name
     body = f'''<article>
-{parts['tr']}
-<div class="lang-wrap" id="langEn" hidden>{parts['en']}</div>
-<p class="small" style="margin-top:18px"><strong>Dil / Language:</strong> <button id="langTrBtn" class="current-lang">Türkçe</button> <button id="langEnBtn">English</button></p>
+<header class="guide-head"><div class="guide-brand"><span class="guide-eyebrow"><span data-locale-copy="tr">Kaynaklı rehber</span><span data-locale-copy="en" lang="en" hidden>Source-based guide</span></span>
+<h1><span data-locale-copy="tr" lang="tr">{esc(titles['tr'])}</span><span data-locale-copy="en" lang="en" hidden>{esc(titles['en'])}</span></h1></div>
+<div class="guide-head-actions"><span class="locale-switch" id="guideLocaleSwitch" role="group" aria-label="Dil seçimi"><span id="guideLanguageLabel">Dil</span><button type="button" id="langTrBtn" class="current-lang" aria-pressed="true">TR</button><button type="button" id="langEnBtn" aria-pressed="false">EN</button></span>
+<a class="gh-btn" href="{gh_url}" target="_blank" rel="noopener noreferrer"><span data-locale-copy="tr">GitHub kaynağı</span><span data-locale-copy="en" lang="en" hidden>GitHub source</span> ↗</a></div></header>
+<div id="guideTr" lang="tr">{parts['tr']}</div>
+<div class="lang-wrap" id="guideEn" lang="en" hidden>{parts['en']}</div>
 </article>'''
-    sidebar_links = ''.join(f'<a href="/guide/{slug(n)}.html"{" class=current" if n == name else ""}>{esc(GUIDES[n]["tr"].get("what") or n)}</a>' for n in GUIDES)
+    sidebar_links = ''.join(
+        f'<a href="/guide/{slug(n)}.html"{" class=current" if n == name else ""}><span data-locale-copy="tr" lang="tr">{esc(GUIDES[n]["tr"].get("what") or n)}</span><span data-locale-copy="en" lang="en" hidden>{esc(GUIDES[n]["en"].get("what") or n)}</span></a>'
+        for n in GUIDES)
+    title_json = json.dumps(titles, ensure_ascii=False).replace("</", "<\\/")
+    description_json = json.dumps(descriptions, ensure_ascii=False).replace("</", "<\\/")
+    guide_script = '''<script>
+(() => {
+  const titles = __TITLE_DATA__;
+  const descriptions = __DESCRIPTION_DATA__;
+  const trContent = document.getElementById("guideTr");
+  const enContent = document.getElementById("guideEn");
+  const trButton = document.getElementById("langTrBtn");
+  const enButton = document.getElementById("langEnBtn");
+  function setLanguage(locale) {
+    const english = locale === "en";
+    if (trContent) trContent.hidden = english;
+    if (enContent) enContent.hidden = !english;
+    document.querySelectorAll("[data-locale-copy]").forEach((node) => {
+      node.hidden = node.dataset.localeCopy !== (english ? "en" : "tr");
+    });
+    document.documentElement.lang = english ? "en" : "tr";
+    [[trButton, !english], [enButton, english]].forEach(([button, active]) => {
+      if (!button) return;
+      button.classList.toggle("current-lang", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    const title = (titles[english ? "en" : "tr"] || "PickRepo") + " · PickRepo";
+    document.title = title;
+    const titleNode = document.getElementById("documentTitle");
+    if (titleNode) titleNode.textContent = title;
+    ["ogTitle", "twitterTitle"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.setAttribute("content", title);
+    });
+    const description = descriptions[english ? "en" : "tr"] || "";
+    ["metaDescription", "ogDescription", "twitterDescription"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.setAttribute("content", description);
+    });
+    const localeNode = document.querySelector('meta[property="og:locale"]');
+    if (localeNode) localeNode.setAttribute("content", english ? "en_US" : "tr_TR");
+    const labels = {
+      skipLink: english ? "Skip to main content" : "Ana içeriğe geç",
+      navDiscover: english ? "Discover" : "Keşfet",
+      navGuides: english ? "Guides" : "Rehberler",
+      sidebarTitle: english ? "Guides" : "Rehberler",
+      sidebarDiscover: english ? "↗ Discover projects" : "↗ Projeleri keşfet",
+      footerNote: english ? "An independent discovery tool, not affiliated with GitHub." : "GitHub ile bağlantılı olmayan bağımsız bir keşif aracı.",
+      footerSponsor: english ? "Sponsors" : "Sponsor olun",
+      footerPrivacy: english ? "Privacy" : "Gizlilik",
+      footerTerms: english ? "Terms" : "Kullanım koşulları",
+      guideLanguageLabel: english ? "Language" : "Dil"
+    };
+    Object.entries(labels).forEach(([id, value]) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = value;
+    });
+    [["mainNav", english ? "Main menu" : "Ana menü"], ["mainSidebar", english ? "Site navigation" : "Site navigasyonu"], ["sidebarNav", english ? "Source-based guides" : "Kaynaklı rehberler"], ["guideLocaleSwitch", english ? "Interface language" : "Arayüz dili"]].forEach(([id, label]) => {
+      const node = document.getElementById(id);
+      if (node) node.setAttribute("aria-label", label);
+    });
+  }
+  trButton?.addEventListener("click", () => setLanguage("tr"));
+  enButton?.addEventListener("click", () => setLanguage("en"));
+  setLanguage(String(navigator.language || "").toLowerCase().startsWith("en") ? "en" : "tr");
+})();
+</script>'''.replace("__TITLE_DATA__", title_json).replace("__DESCRIPTION_DATA__", description_json)
     page = shell(
         body,
         titles['tr'],
         descriptions.get('tr', titles['tr']),
-        css='/styles/guide.css?v=3',
+        css='/styles/guide.css?v=5',
         canonical=page_path(f'/guide/{slug(name)}.html'),
-        extra_script='''<script>
-document.getElementById("langEnBtn").onclick=function(){document.getElementById("langTrBtn").classList.remove("current-lang");this.classList.add("current-lang");document.querySelector("article > .guide-body").hidden=true;document.getElementById("langEn").hidden=false;return false;};
-document.getElementById("langTrBtn").onclick=function(){document.getElementById("langEnBtn").classList.remove("current-lang");this.classList.add("current-lang");document.getElementById("langEn").hidden=true;document.querySelector("article > .guide-body").hidden=false;return false;};\n</script>''')
+        extra_script=guide_script)
     page = page.replace('<h2>Keşfet</h2>', '<h2>Rehberler</h2>')
-    page = page.replace('<nav class="sidebar-links"><a href="/">↗ Projeleri keşfet</a><a href="/guides.html">▤ Kaynaklı rehberler</a></nav>',
-                        f'<nav class="sidebar-links">{sidebar_links}</nav>')
+    page = page.replace('<nav class="sidebar-links" id="sidebarNav" aria-label="Keşif bağlantıları"><a id="sidebarDiscover" href="/">↗ Projeleri keşfet</a><a id="sidebarGuides" href="/guides.html">▤ Kaynaklı rehberler</a></nav>',
+                        f'<nav class="sidebar-links" id="sidebarNav" aria-label="Kaynaklı rehberler">{sidebar_links}</nav>')
     return page
 
 
@@ -624,22 +830,91 @@ for name in GUIDES:
     (SITE / 'guide' / f'{slug(name)}.html').write_text(guide_page(name), encoding='utf-8')
 
 # ---------- Guides listing ----------
-guide_links = ''.join(f'<a href="/guide/{slug(n)}.html">{esc(GUIDES[n]["tr"].get("what") or n)}</a>' for n in GUIDES)
+guide_links = ''.join(
+    f'<a href="/guide/{slug(n)}.html"><span data-locale-copy="tr" lang="tr">{esc(GUIDES[n]["tr"].get("what") or n)}</span><span data-locale-copy="en" lang="en" hidden>{esc(GUIDES[n]["en"].get("what") or n)}</span></a>'
+    for n in GUIDES)
 guide_rows = ''
 for n in GUIDES:
     g = GUIDES[n]
-    t = g.get('tr', {})
+    tr = g.get('tr', {})
+    en = g.get('en', {})
     repo = REPOS.get(n.lower()) or {}
     stars = repo.get('stargazers_count') or 0
-    guide_rows += f'''<article class="row"><span class="pos">·</span><div class="main"><h2 class="title" style="font-size:16px"><a href="/guide/{slug(n)}.html">{esc(t.get("what") or n)}</a></h2><p class="desc">{esc(t.get("use",""))}</p></div><div class="right">{star_markup(stars)}</div></article>'''
+    guide_rows += f'''<article class="row guide-index-row"><span class="pos" aria-hidden="true">·</span><div class="main"><p class="guide-row-kicker"><span data-locale-copy="tr" lang="tr">KAYNAKLI REHBER</span><span data-locale-copy="en" lang="en" hidden>SOURCE-BASED GUIDE</span></p><h2 class="title"><a href="/guide/{slug(n)}.html"><span data-locale-copy="tr" lang="tr">{esc(tr.get("what") or n)}</span><span data-locale-copy="en" lang="en" hidden>{esc(en.get("what") or n)}</span></a></h2><p class="desc"><span data-locale-copy="tr" lang="tr">{esc(tr.get("use", ""))}</span><span data-locale-copy="en" lang="en" hidden>{esc(en.get("use", ""))}</span></p></div><div class="right">{star_markup(stars)}</div></article>'''
+guides_body = (
+    '<section class="page-heading guides-page-heading"><div><h1><span data-locale-copy="tr" lang="tr">Kaynaklı rehberler</span><span data-locale-copy="en" lang="en" hidden>Source-based guides</span></h1>'
+    '<p><span data-locale-copy="tr" lang="tr">Nedir? · Nasıl kurulur? · Nasıl kullanılır?</span><span data-locale-copy="en" lang="en" hidden>What is it? · How to install · How to use it?</span></p></div>'
+    '<div class="locale-switch" id="guidesLocaleSwitch" role="group" aria-label="Arayüz dili"><span id="guidesLanguageLabel">Dil</span><button type="button" id="guidesLangTr" aria-pressed="true" class="current">TR</button><button type="button" id="guidesLangEn" aria-pressed="false">EN</button></div></section>'
+    f'<div class="repo-list">{guide_rows}</div>'
+)
+guide_list_meta = json.dumps({
+    "tr": {"title": "Kaynaklı rehberler", "description": "PickRepo kaynaklı rehberleri: nedir, nasıl kullanılır ve resmî kurulum kaynağı nerede?"},
+    "en": {"title": "Source-based guides", "description": "Source-based PickRepo guides explain what each project does, how to use it and where to verify official installation steps."}
+}, ensure_ascii=False).replace("</", "<\\/")
+guide_list_script = '''<script>
+(() => {
+  const copy = __GUIDE_LIST_META__;
+  const trButton = document.getElementById("guidesLangTr");
+  const enButton = document.getElementById("guidesLangEn");
+  function setLanguage(locale) {
+    const english = locale === "en";
+    const key = english ? "en" : "tr";
+    document.documentElement.lang = key;
+    document.querySelectorAll("[data-locale-copy]").forEach((node) => {
+      node.hidden = node.dataset.localeCopy !== key;
+    });
+    [[trButton, !english], [enButton, english]].forEach(([button, active]) => {
+      if (!button) return;
+      button.classList.toggle("current", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    document.title = copy[key].title + " · PickRepo";
+    const titleNode = document.getElementById("documentTitle");
+    if (titleNode) titleNode.textContent = document.title;
+    ["ogTitle", "twitterTitle"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.setAttribute("content", document.title);
+    });
+    ["metaDescription", "ogDescription", "twitterDescription"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.setAttribute("content", copy[key].description);
+    });
+    const localeNode = document.querySelector('meta[property="og:locale"]');
+    if (localeNode) localeNode.setAttribute("content", english ? "en_US" : "tr_TR");
+    const labels = {
+      skipLink: english ? "Skip to main content" : "Ana içeriğe geç",
+      navDiscover: english ? "Discover" : "Keşfet",
+      navGuides: english ? "Guides" : "Rehberler",
+      sidebarTitle: english ? "Guides" : "Rehberler",
+      sidebarDiscover: english ? "↗ Discover projects" : "↗ Projeleri keşfet",
+      footerNote: english ? "An independent discovery tool, not affiliated with GitHub." : "GitHub ile bağlantılı olmayan bağımsız bir keşif aracı.",
+      footerSponsor: english ? "Sponsors" : "Sponsor olun",
+      footerPrivacy: english ? "Privacy" : "Gizlilik",
+      footerTerms: english ? "Terms" : "Kullanım koşulları",
+      guidesLanguageLabel: english ? "Language" : "Dil"
+    };
+    Object.entries(labels).forEach(([id, value]) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = value;
+    });
+    [["mainNav", english ? "Main menu" : "Ana menü"], ["mainSidebar", english ? "Site navigation" : "Site navigasyonu"], ["sidebarNav", english ? "Source-based guides" : "Kaynaklı rehberler"], ["guidesLocaleSwitch", english ? "Interface language" : "Arayüz dili"]].forEach(([id, label]) => {
+      const node = document.getElementById(id);
+      if (node) node.setAttribute("aria-label", label);
+    });
+  }
+  trButton?.addEventListener("click", () => setLanguage("tr"));
+  enButton?.addEventListener("click", () => setLanguage("en"));
+  setLanguage(String(navigator.language || "").toLowerCase().startsWith("en") ? "en" : "tr");
+})();
+</script>'''.replace("__GUIDE_LIST_META__", guide_list_meta)
 guides_html = shell(
-    '<section class="page-heading"><h1>Kaynaklı rehberler</h1><p>Nedir? · Nasıl kurulur? · Nasıl kullanılır?</p></section>'
-    f'<div class="repo-list">{guide_rows}</div>',
+    guides_body,
     'Kaynaklı rehberler',
-    'PickRepo kaynaklı rehberleri: Nedir? · Nasıl kurulur? · Nasıl kullanılır?',
-    canonical=page_path('/guides.html'))
-guides_html = guides_html.replace('<nav class="sidebar-links"><a href="/">↗ Projeleri keşfet</a><a href="/guides.html">▤ Kaynaklı rehberler</a></nav>',
-                                  f'<nav class="sidebar-links">{guide_links}</nav>')
+    'PickRepo kaynaklı rehberleri: nedir, nasıl kullanılır ve resmî kurulum kaynağı nerede?',
+    canonical=page_path('/guides.html'),
+    extra_script=guide_list_script)
+guides_html = guides_html.replace('<nav class="sidebar-links" id="sidebarNav" aria-label="Keşif bağlantıları"><a id="sidebarDiscover" href="/">↗ Projeleri keşfet</a><a id="sidebarGuides" href="/guides.html">▤ Kaynaklı rehberler</a></nav>',
+                                  f'<nav class="sidebar-links" id="sidebarNav" aria-label="Kaynaklı rehberler">{guide_links}</nav>')
 (SITE / 'guides.html').write_text(guides_html, encoding='utf-8')
 
 

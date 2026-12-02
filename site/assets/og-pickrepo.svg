@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">PickRepo — Open-source discovery index</title>
+  <desc id="desc">A dark charcoal and warm gold field atlas for discovering public GitHub repositories.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#211B1C"/>
+      <stop offset="0.58" stop-color="#1A1517"/>
+      <stop offset="1" stop-color="#171314"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#B39264" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#1A1517" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EECB96" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#EECB96" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ground)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="31" y="31" width="1138" height="568" rx="3" fill="none" stroke="#594933" stroke-opacity=".78"/>
+  <g transform="translate(890 315)" fill="none" stroke="#EECB96">
+    <circle r="238" stroke-opacity=".09" stroke-width="1"/>
+    <circle r="196" stroke-opacity=".17" stroke-width="1"/>
+    <circle r="144" stroke-opacity=".16" stroke-width="1" stroke-dasharray="2 9"/>
+    <circle r="88" stroke-opacity=".2" stroke-width="1"/>
+    <path d="M-238 0H238M0-238V238M-168-168L168 168M168-168L-168 168" stroke-opacity=".08"/>
+    <path d="M0 0L153-140A208 208 0 0 0 0-208Z" fill="url(#sweep)" stroke="none"/>
+    <path d="M0 0L153-140" stroke-opacity=".48"/>
+    <circle cx="-102" cy="-101" r="6" fill="#EECB96" stroke="none"/>
+    <circle cx="109" cy="-39" r="5" fill="#F7DEBB" stroke="none"/>
+    <circle cx="41" cy="132" r="7" fill="#B39264" stroke="none"/>
+    <circle cx="0" cy="0" r="4" fill="#F7DEBB" stroke="none"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="88" y="117" fill="#F7DEBB" font-size="27" font-weight="700" letter-spacing="6">PICKREPO</text>
+    <text x="89" y="176" fill="#EECB96" font-size="14" font-weight="700" letter-spacing="3">GITHUB REPOSITORY DISCOVERY</text>
+    <text x="84" y="278" fill="#F7F3EA" font-size="64" font-weight="700" letter-spacing="-2">Open source,</text>
+    <text x="84" y="352" fill="#F7F3EA" font-size="64" font-weight="700" letter-spacing="-2">mapped by signal.</text>
+    <text x="88" y="414" fill="#D2C4AD" font-size="22">Search, filter and explore public repositories.</text>
+    <path d="M88 482H586" stroke="#EECB96" stroke-opacity=".38"/>
+    <text x="89" y="525" fill="#AE9877" font-size="12" font-weight="700" letter-spacing="2">STATIC · BILINGUAL · NO ACCOUNT</text>
+    <text x="89" y="564" fill="#7C6B53" font-size="11" letter-spacing="2">01 / OPEN SOURCE FIELD ATLAS</text>
+  </g>
+</svg>
