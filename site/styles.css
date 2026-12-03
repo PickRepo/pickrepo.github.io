@@ -594,3 +594,17 @@ footer .brand{color:#F7DEBB}
   .project-title a:hover,.project-title a:focus-visible{transform:none}
   .hero-cta:hover{transform:none}
 }
+.project-visual-banner{width:100%;min-width:0}
+.project-visual-banner>img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;background:#07120F}
+.project-visual-banner figcaption{text-align:left}
+.project-visual-sprite{display:block;width:100%;aspect-ratio:8/5;background-repeat:no-repeat;background-color:#F7F3EA}
+.project-visual-banner .project-visual-sprite{aspect-ratio:3/1}
+.hero-record-sponsored{margin-top:165px}
+.hero-record-sponsored .hero-record-body{grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.hero-record-sponsored .project-visual{width:100%;min-width:0}
+.hero-record-sponsored .project-visual-banner>img{height:auto;aspect-ratio:3/1;object-fit:cover}
+.hero-record-sponsored .hero-record-description{-webkit-line-clamp:2}
+.home-page .hero-record .hero-record-description{margin:0;color:#4A3B25;font-size:12px;line-height:1.45}
+@media(max-width:560px){.home-page .hero-record .hero-record-description{font-size:11px}}
+@media(max-width:900px){.hero-record-sponsored{margin-top:105px}}
+@media(max-width:560px){.hero-record-sponsored{margin-top:74px}.hero-record-sponsored .hero-record-body{grid-template-columns:minmax(0,1fr)}}
