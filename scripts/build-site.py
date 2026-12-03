@@ -9,8 +9,19 @@ DATA = SITE / 'data'
 CATALOG = json.loads((DATA / 'catalog.json').read_text())
 GUIDES = json.loads((DATA / 'guides.json').read_text())['detailed']
 MEDIA_FILE = DATA / 'repo-media.json'
-MEDIA = json.loads(MEDIA_FILE.read_text(encoding='utf-8')).get('images', {}) if MEDIA_FILE.exists() else {}
+MEDIA_DATA = json.loads(MEDIA_FILE.read_text(encoding='utf-8')) if MEDIA_FILE.exists() else {}
+MEDIA = MEDIA_DATA.get('images', {})
 REPOS = CATALOG['repos']
+SPONSORS_FILE = DATA / 'sponsors.json'
+SPONSORS = json.loads(SPONSORS_FILE.read_text(encoding='utf-8')) if SPONSORS_FILE.exists() else {}
+# A featured project is called a sponsor only after payment has been verified manually.
+SPONSOR_PAYMENT_VERIFIED = SPONSORS.get('payment_verified') is True
+SPONSOR_REPO_KEY = str(SPONSORS.get('featured') or '').strip().lower() if SPONSOR_PAYMENT_VERIFIED else ''
+SPONSOR_ACTIVE = bool(SPONSOR_PAYMENT_VERIFIED and SPONSOR_REPO_KEY)
+if SPONSOR_PAYMENT_VERIFIED and not SPONSOR_REPO_KEY:
+    raise RuntimeError('A verified sponsor payment requires a featured repository.')
+if SPONSOR_ACTIVE and SPONSOR_REPO_KEY not in REPOS:
+    raise RuntimeError(f'Featured sponsor repository is missing from the catalog: {SPONSOR_REPO_KEY}')
 VIEWS = CATALOG['views']
 # Add a catalogue-wide, current-total-stars view without claiming a global GitHub ranking.
 VIEWS['alltime'] = [
@@ -627,6 +638,20 @@ footer .brand{color:#F7DEBB}
   .project-title a:hover,.project-title a:focus-visible{transform:none}
   .hero-cta:hover{transform:none}
 }
+.project-visual-banner{width:100%;min-width:0}
+.project-visual-banner>img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;background:#07120F}
+.project-visual-banner figcaption{text-align:left}
+.project-visual-sprite{display:block;width:100%;aspect-ratio:8/5;background-repeat:no-repeat;background-color:#F7F3EA}
+.project-visual-banner .project-visual-sprite{aspect-ratio:3/1}
+.hero-record-sponsored{margin-top:165px}
+.hero-record-sponsored .hero-record-body{grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.hero-record-sponsored .project-visual{width:100%;min-width:0}
+.hero-record-sponsored .project-visual-banner>img{height:auto;aspect-ratio:3/1;object-fit:cover}
+.hero-record-sponsored .hero-record-description{-webkit-line-clamp:2}
+.home-page .hero-record .hero-record-description{margin:0;color:#4A3B25;font-size:12px;line-height:1.45}
+@media(max-width:560px){.home-page .hero-record .hero-record-description{font-size:11px}}
+@media(max-width:900px){.hero-record-sponsored{margin-top:105px}}
+@media(max-width:560px){.hero-record-sponsored{margin-top:74px}.hero-record-sponsored .hero-record-body{grid-template-columns:minmax(0,1fr)}}
 """
 
 # Keep the generated home-page stylesheet in sync with this build source.
@@ -649,7 +674,7 @@ def page_path(path):
     return BASE_URL + path
 
 
-def head_tags(title, description, css='/styles.css?v=7', canonical=None, og_type='website'):
+def head_tags(title, description, css='/styles.css?v=9', canonical=None, og_type='website'):
     canon = canonical or page_path('/')
     schema = json.dumps({
         "@context": "https://schema.org",
@@ -683,7 +708,7 @@ def head_tags(title, description, css='/styles.css?v=7', canonical=None, og_type
 </head><body>'''
 
 
-def shell(body_html, title, description, css='/styles.css?v=7', canonical=None, extra_script=''):
+def shell(body_html, title, description, css='/styles.css?v=9', canonical=None, extra_script=''):
     current_path = canonical or page_path('/')
     nav_discover_current = ' aria-current="page"' if current_path == page_path('/') else ''
     nav_guides_current = ' aria-current="page"' if current_path.endswith('/guides.html') or '/guide/' in current_path else ''
@@ -709,7 +734,37 @@ def visual_markup(full_name, language, media=None, eager=False):
         caption = 'Resmî depo görseli'
         source_link = f' · <a href="{esc(source)}" target="_blank" rel="noopener noreferrer">kaynağı ↗</a>' if source else ''
         loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
-        return f'''<figure class="project-visual"><img src="{esc(image_path)}" alt="{esc(alt)}" width="720" height="405" {loading} decoding="async"><figcaption>{caption}{source_link}</figcaption></figure>'''
+        try:
+            image_width = max(1, int(media.get('width') or 720))
+            image_height = max(1, int(media.get('height') or 405))
+        except (TypeError, ValueError):
+            image_width, image_height = 720, 405
+        figure_class = 'project-visual project-visual-banner' if media.get('layout') == 'banner' else 'project-visual'
+        sprite = media.get('sprite')
+        if sprite:
+            try:
+                columns = max(1, int(sprite['columns']))
+                rows = max(1, int(sprite['rows']))
+                column = int(sprite['column'])
+                row = int(sprite['row'])
+                tile_width = max(1, int(sprite['tileWidth']))
+                tile_height = max(1, int(sprite['tileHeight']))
+                if not (0 <= column < columns and 0 <= row < rows):
+                    raise ValueError('sprite cell is outside its atlas')
+                position_x = column * 100 / (columns - 1) if columns > 1 else 0
+                position_y = row * 100 / (rows - 1) if rows > 1 else 0
+                sprite_style = (
+                    f'background-image:url({esc(image_path)});'
+                    f'background-size:{columns * 100}% {rows * 100}%;'
+                    f'background-position:{position_x:.6f}% {position_y:.6f}%;'
+                    f'aspect-ratio:{tile_width}/{tile_height}'
+                )
+                visual = f'<div class="project-visual-sprite" style="{sprite_style}" role="img" aria-label="{esc(alt)}"></div>'
+                return f'<figure class="{figure_class}">{visual}<figcaption>{caption}{source_link}</figcaption></figure>'
+            except (KeyError, TypeError, ValueError):
+                pass
+        if not sprite:
+            return f'''<figure class="{figure_class}"><img src="{esc(image_path)}" alt="{esc(alt)}" width="{image_width}" height="{image_height}" {loading} decoding="async"><figcaption>{caption}{source_link}</figcaption></figure>'''
     hue = sum((i + 1) * ord(ch) for i, ch in enumerate(full_name)) % 360
     short_name = full_name.rsplit('/', 1)[-1][:2].upper()
     return f'''<figure class="project-visual"><div class="project-visual-art" style="--visual-hue:{hue}" role="img" aria-label="{esc(full_name)} için temsili illüstrasyon">
@@ -779,8 +834,8 @@ for name in VIEWS.get('trending', []):
 # Keep the static first paint aligned with the default trending sort.
 items.sort(key=lambda repo: int(repo.get('stargazers_count') or 0), reverse=True)
 
-# The hero uses one real catalogue record as its atlas specimen, never as an endorsement.
-hero_repo = items[0] if items else {}
+# Until a payment is verified, the hero uses a regular organic example from the default list.
+hero_repo = REPOS[SPONSOR_REPO_KEY] if SPONSOR_ACTIVE else (items[0] if items else {})
 hero_full_name = str(hero_repo.get('full_name') or 'open-source/project')
 hero_owner, _, hero_repo_name = hero_full_name.partition('/')
 hero_repo_url = hero_repo.get('html_url') or ('https://github.com/' + hero_full_name)
@@ -788,8 +843,10 @@ hero_repo_language = hero_repo.get('language') or 'Belirtilmemiş'
 hero_repo_stars = int(hero_repo.get('stargazers_count') or 0)
 hero_repo_description = hero_repo.get('description') or 'GitHub açıklaması eklenmemiş; ayrıntılar için kaynak depoyu inceleyin.'
 hero_repo_visual = visual_markup(hero_full_name.lower(), hero_repo_language, MEDIA.get(hero_full_name.lower()), eager=True)
-hero_record_html = f'''<article class="hero-record">
-  <div class="hero-record-label"><span class="hero-record-pip" aria-hidden="true"></span><span id="heroRecordLabel">Örnek proje</span></div>
+hero_record_class = 'hero-record-sponsored' if SPONSOR_ACTIVE else 'hero-record-example'
+hero_record_label = 'Sponsorlu proje' if SPONSOR_ACTIVE else 'Örnek proje'
+hero_record_html = f'''<article class="hero-record {hero_record_class}">
+  <div class="hero-record-label"><span class="hero-record-pip" aria-hidden="true"></span><span id="heroRecordLabel">{hero_record_label}</span></div>
   <div class="hero-record-body">{hero_repo_visual}<div class="hero-record-copy">
     <h2 class="hero-record-title"><a href="{esc(hero_repo_url)}" target="_blank" rel="noopener noreferrer" translate="no">{esc(hero_owner)} / <strong>{esc(hero_repo_name or hero_full_name)}</strong></a></h2>
     <p class="hero-record-description">{esc(hero_repo_description)}</p>
@@ -800,8 +857,6 @@ hero_record_html = f'''<article class="hero-record">
 index_cards = []
 for i, repo in enumerate(items):
     index_cards.append(repo_card(repo, i))
-    if i + 1 in (3, 6, 9):
-        index_cards.append('<div class="sponsor sponsor-slot"><div><strong>Sponsor alanı</strong><p>Henüz aktif sponsor yok.</p></div><a class="btn" href="/sponsor.html">Sponsor ol ↗</a></div>')
 
 view_buttons = ''.join(
     f'<button type="button" data-view="{view}" class="{"current" if view == "trending" else ""}" aria-pressed="{"true" if view == "trending" else "false"}">{label}</button>'
@@ -874,7 +929,8 @@ catalog_payload = {
     'repos': REPOS,
     'guideSlugs': {name.lower(): slug(name) for name in GUIDES},
     'guideSummaries': guide_summaries,
-    'media': MEDIA
+    'media': MEDIA,
+    'sponsorActive': SPONSOR_ACTIVE
 }
 safe_catalog_json = json.dumps(catalog_payload, ensure_ascii=False, separators=(',', ':'))
 safe_catalog_json = safe_catalog_json.replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
@@ -886,7 +942,7 @@ index_html = shell(
     'Keşfet',
     'GitHub projelerini arayın, filtreleyin ve GitHub verilerine dayalı keşif puanını kendi tercihlerinize göre ayarlayın.',
     canonical=page_path('/'),
-    extra_script=cat_script + '<script src="/discovery.js?v=8" defer></script>')
+    extra_script=cat_script + '<script src="/discovery.js?v=12" defer></script>')
 index_html = index_html.replace('<body>', '<body class="home-page">', 1)
 (SITE / 'index.html').write_text(index_html, encoding='utf-8')
 
@@ -1108,7 +1164,7 @@ def guide_page(name):
         body,
         titles['tr'],
         descriptions.get('tr', titles['tr']),
-        css='/styles/guide.css?v=6',
+        css='/styles/guide.css?v=7',
         canonical=page_path(f'/guide/{slug(name)}.html'),
         extra_script=guide_script)
     page = page.replace('<h2>Keşfet</h2>', '<h2>Rehberler</h2>')

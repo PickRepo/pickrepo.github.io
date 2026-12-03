@@ -41,11 +41,11 @@
 ## Interaction and accessibility
 
 - Default Yükselenler stays ordered by total stars. The all-time view ranks the entire current PickRepo catalogue by current total stars; it is not a global GitHub ranking. The discovery score is an optional, clearly qualified alternative.
-- The hero specimen is a catalogue example, not a recommendation or endorsement. Project descriptions remain in their source language and link to GitHub.
+- The hero shows an ordinary catalogue example by default. Only a repository configured after manual payment verification may be labeled as sponsored; that placement stays separate from organic discovery rankings and scores. Sponsored placement is not a quality or security claim.
 - Search, topic/language filters, sorting, list switching and score weights remain client-side and temporary.
 - Primary links get visible focus and hover states; tap targets stay comfortable; focus rings are high contrast.
 - The page has a skip link, semantic landmarks, live result count, reduced-motion support and bilingual interface text.
-- The signal map is inline SVG and decorative; repo imagery stays local. The illustration carries no information needed to use the site.
+- The signal map is inline SVG and decorative. Repo imagery is downloaded locally from the owner-set GitHub page preview first, then README or repository files; if no usable source image exists, the clearly captioned illustration remains. The illustration carries no information needed to use the site.
 
 ## QA target
 

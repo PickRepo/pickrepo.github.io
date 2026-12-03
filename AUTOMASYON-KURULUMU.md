@@ -3,9 +3,9 @@
 Bu paket yüklendikten sonra GitHub Actions, her gün yaklaşık 10:15 (Türkiye saati) civarında:
 
 1. GitHub’daki proje listelerini yeniler.
-2. Her repoda önce README’de uygun görsel arar; bulamazsa GitHub’daki repo dosyalarını da tarar.
-3. Uygun görsel bulamazsa sitede temsili illüstrasyon gösterir.
-4. Statik siteyi yeniden oluşturur ve GitHub Pages’e yayımlar.
+2. Her deponun GitHub sayfasındaki proje sahibinin seçtiği sosyal önizleme görselini arar; yoksa README’ye, ardından repo dosyalarına bakar.
+3. Bu kaynakların hiçbirinde kullanılabilir gerçek görsel bulamazsa temsili illüstrasyon gösterir.
+4. Görselleri yerel olarak indirip iki WebP atlas dosyasında toplar; GIF/SVG gibi özel türleri ayrı tutar. Böylece `site/` dosya sayısı web arayüzünden yüklenebilir düzeyde kalır. Ardından statik siteyi yeniden oluşturur ve GitHub Pages’e yayımlar.
 
 Bundan sonra günlük liste ve görsel yenilemesi için sizin komut çalıştırmanız gerekmez. Yayımlama statik dosyalardır; web sunucusu, hesap, AI, veritabanı veya ücretli hizmet eklenmez.
 
@@ -20,4 +20,6 @@ Bundan sonra günlük liste ve görsel yenilemesi için sizin komut çalıştır
 
 ## Görseller hakkında
 
-Uygun görsel önce repo sahibinin README’sinden, orada bulunamazsa GitHub’daki dosyalarından seçilir ve siteye yerel dosya olarak eklenir. Karttaki kaynak bağlantısı README’ye veya görselin bulunduğu GitHub dosyasına gider. Görsel bulunamaz ya da indirilemezse otomatik illüstrasyon kullanılır. Ziyaretçinin tarayıcısı görsel almak için üçüncü taraf sunucuya bağlanmaz.
+Görsel sırası şöyledir: GitHub repo sayfasında proje sahibinin ayarladığı özel sosyal önizleme (`og:image`), README’deki uygun görsel, ardından GitHub repo dosyalarındaki ekran görüntüsü veya demo. GitHub’ın otomatik ürettiği genel Open Graph kartı, projeye ait görsel sayılmaz ve kullanılmaz. Bulunan statik görseller iki yerel WebP atlasa paketlenir; GIF ve SVG dosyaları ayrı kalır. Karttaki kaynak bağlantısı GitHub sayfasına, README’ye veya ilgili dosyaya gider. Hiçbir kaynakta uygun gerçek görsel yoksa temsili illüstrasyon kalır. Ziyaretçinin tarayıcısı görsel almak için GitHub’a ya da başka bir üçüncü taraf sunucuya bağlanmaz.
+
+Sponsor sunumu şu anda kapalıdır; ödeme/aktivasyon entegrasyonu henüz yoktur. Ana sayfada normal bir “Örnek proje” gösterilir ve sponsor alanı görünmez. İleride yalnızca ödeme manuel olarak doğrulandıktan sonra `site/data/sponsors.json` içinde `payment_verified: true` ve `featured` repo adı ayarlanır. Bu öne çıkarma organik keşif sıralamasını veya puanını değiştirmez.

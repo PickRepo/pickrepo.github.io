@@ -6,10 +6,10 @@ Bağımsız, ücretsiz GitHub projesi keşif sitesi. [GitHub Pages](https://page
 
 - **Keşfet** — Yükselenler, Popüler, Erken keşif ve kaynaklı rehber listeleri; ad/açıklama/konu arama, dil ve konu filtreleri, farklı sıralamalar.
 - **Kişiselleştirilebilir keşif puanı** — Arama uyumu, son güncelleme, yıldız/fork topluluğu, proje yaşı ve GitHub bilgilerinin doluluğu ağırlıklandırılır. Puan tarayıcıda hesaplanır; kalite veya güvenlik garantisi değildir.
-- **Görseller** — Önce resmî README’de, sonra GitHub’daki repo dosyalarında uygun görsel aranır; bulunanlar siteye yerel dosya olarak eklenir. Görsel bulunamazsa temsilî illüstrasyon gösterilir.
+- **Görseller** — Önce GitHub repo sayfasındaki proje sahibinin seçtiği özel sosyal önizleme aranır; sonra README ve repo dosyaları taranır. Gerçek görsel bulunursa yerel olarak indirilir; uygun görsel yoksa temsili illüstrasyon gösterilir.
 - **Türkçe/İngilizce arayüz** — Tarayıcı diline göre açılır ve kullanıcı elle değiştirebilir. Repo açıklaması kaynağın özgün dilinde etiketlenir; doğrulanmış iki dilli özet yalnızca rehber içeriği bulunan projelerde gösterilir.
 - **Rehberler** — Seçilmiş projeler için "Nedir? · Ne işe yarar? · Nasıl kullanılır?" rehberleri. Her rehberin altına resmî kaynak bağlantılarının eklenmesi yapılmıştır.
-- **Sponsor** — Bağlantı alanı (henüz aktif sponsor yok).
+- **Sponsor** — Şu anda ücretli sponsor etkin değil; ödeme ve aktivasyon akışı henüz kurulmadı.
 
 ## Siteyi yenileme
 
@@ -21,7 +21,7 @@ Catalog'u GitHub API üzerinden yeniden oluşturmak için:
 python scripts/update-catalog.py
 ```
 
-Gerektirenler: Python 3 (standart kitaplık); isteğe bağlı `GITHUB_TOKEN` katalog ve repo dosya ağacı isteklerinde oran sınırını artırır. GitHub Actions iş akışı bu belirteci otomatik sağlar.
+Gerektirenler: Python 3 ve görselleri az sayıda atlas dosyasına paketlemek için Pillow (`python -m pip install Pillow`). İsteğe bağlı `GITHUB_TOKEN` katalog ve repo dosya ağacı isteklerinde oran sınırını artırır. GitHub Actions iş akışı Pillow’ı kurar ve belirteci otomatik sağlar.
 
 Görsel eşlemesini yenileyip siteyi üretmek için:
 
@@ -30,7 +30,7 @@ python scripts/prepare-repo-media.py
 python scripts/build-site.py
 ```
 
-Görsel hazırlama önce README’deki uygun görselleri, sonra GitHub’daki resmî repo dosyalarını tarar. GIF dâhil yaygın görsel türleri yerel olarak saklanır; ziyaretçilerin tarayıcısı dış görsel sunucularına istek göndermez.
+Görsel hazırlama sırası: GitHub sayfasındaki proje sahibinin ayarladığı özel sosyal önizleme (`og:image`), README görseli, ardından repo dosyalarındaki görseller. GitHub’ın otomatik oluşturduğu genel Open Graph kartları proje görseli sayılmaz. Statik görseller iki optimize WebP atlasına paketlenir; GIF ve SVG gibi dosyalar gerektiğinde ayrı kalır. Böylece `site/` içindeki dosya sayısı GitHub’ın web yükleme sınırının altında tutulur. Görseller yerel kopya olarak saklanır; ziyaretçinin tarayıcısı GitHub’a görsel isteği göndermez. Hiçbir kaynakta uygun görsel yoksa açıkça “temsili illüstrasyon” etiketi gösterilir.
 
 Site klasörü `site/` içindir. `.github/workflows/pages.yml` dosyası GitHub Actions üzerinden yayımlar; listeleri, repo görsellerini ve siteyi her gün otomatik yeniler. İlk kurulumda depo ayarlarında **Settings → Pages → Source → GitHub Actions** seçilmelidir. Kullanıcı adımları `AUTOMASYON-KURULUMU.md` içindedir.
 

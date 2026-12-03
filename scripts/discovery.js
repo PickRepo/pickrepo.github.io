@@ -39,7 +39,7 @@
       heroEyebrow: "GitHub depoları için bağımsız keşif atlası",
       heroHeadline: "Açık kaynakta kendine yeni bir rota bul.",
       heroCurrentLabel: "Şu an gösterilen liste",
-      heroRecordLabel: "Örnek proje",
+      heroRecordLabel: catalog.sponsorActive === true ? "Sponsorlu proje" : "Örnek proje",
       heroBrowse: "Projeleri keşfet",
       heroNote: "Günlük yenilenir. Puan tercihin bu tarayıcıda kalır.",
       heroCatalogue: Object.keys(views).length + " keşif listesi, " + Object.keys(repos).length + " herkese açık depo ve " + Object.keys(guideSlugs).length + " kaynaklı rehber.",
@@ -115,7 +115,7 @@
       heroEyebrow: "An independent guide to public GitHub projects.",
       heroHeadline: "Find your next open-source project.",
       heroCurrentLabel: "Now showing",
-      heroRecordLabel: "Example project",
+      heroRecordLabel: catalog.sponsorActive === true ? "Sponsored project" : "Example project",
       heroBrowse: "Explore projects",
       heroNote: "Updated daily. Your score settings stay in this browser.",
       heroCatalogue: Object.keys(views).length + " discovery lists, " + Object.keys(repos).length + " public repositories and " + Object.keys(guideSlugs).length + " source-based guides.",
@@ -330,9 +330,16 @@
     return Math.min(100, score);
   }
 
-  function tokenize(value) {
+  function normalizeSearch(value) {
     return String(value || "")
-      .toLocaleLowerCase(activeLocale === "en" ? "en-GB" : "tr-TR")
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/ı/g, "i");
+  }
+
+  function tokenize(value) {
+    return normalizeSearch(value)
       .split(/[^\p{L}\p{N}+#.-]+/u)
       .filter((part) => part.length > 1);
   }
@@ -341,12 +348,11 @@
     const topicNames = Array.isArray(repo.topics) ? repo.topics : [];
     const q = tokenize(query);
     if (!q.length) return 50;
-    const locale = activeLocale === "en" ? "en-GB" : "tr-TR";
     const fields = [
-      { text: String(repo.full_name || "").toLocaleLowerCase(locale), weight: 1.3 },
-      { text: topicNames.join(" ").toLocaleLowerCase(locale), weight: 1.2 },
-      { text: String(repo.description || "").toLocaleLowerCase(locale), weight: 1.0 },
-      { text: String(repo.language || "").toLocaleLowerCase(locale), weight: 0.5 }
+      { text: normalizeSearch(repo.full_name || ""), weight: 1.3 },
+      { text: normalizeSearch(topicNames.join(" ")), weight: 1.2 },
+      { text: normalizeSearch(repo.description || ""), weight: 1.0 },
+      { text: normalizeSearch(repo.language || ""), weight: 0.5 }
     ];
     let total = 0;
     q.forEach((word) => {
@@ -449,7 +455,27 @@
     if (image && typeof image.path === "string" && image.path.startsWith("/assets/repo-media/")) {
       const alt = image.alt || (fullName + " project image");
       const sourceURL = image.source || ("https://github.com/" + fullName + "#readme");
-      return '<figure class="project-visual"><img src="' + escapeHTML(image.path) + '" alt="' + escapeHTML(alt) + '" loading="lazy" decoding="async"><figcaption>' + escapeHTML(t.screenshotCaption) + ' · <a href="' + escapeHTML(sourceURL) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(activeLocale === "en" ? "source" : "kaynağı") + ' ↗</a></figcaption></figure>';
+      const figureClass = image.layout === "banner" ? "project-visual project-visual-banner" : "project-visual";
+      const width = Number.isFinite(Number(image.width)) && Number(image.width) > 0 ? Math.trunc(Number(image.width)) : 720;
+      const height = Number.isFinite(Number(image.height)) && Number(image.height) > 0 ? Math.trunc(Number(image.height)) : 405;
+      const sourceLink = '<figcaption>' + escapeHTML(t.screenshotCaption) + ' · <a href="' + escapeHTML(sourceURL) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(activeLocale === "en" ? "source" : "kaynağı") + ' ↗</a></figcaption>';
+      const sprite = image.sprite;
+      if (sprite && typeof sprite === "object") {
+        const columns = Math.max(1, Math.trunc(Number(sprite.columns) || 0));
+        const rows = Math.max(1, Math.trunc(Number(sprite.rows) || 0));
+        const column = Math.trunc(Number(sprite.column));
+        const row = Math.trunc(Number(sprite.row));
+        const tileWidth = Math.max(1, Math.trunc(Number(sprite.tileWidth) || 0));
+        const tileHeight = Math.max(1, Math.trunc(Number(sprite.tileHeight) || 0));
+        if (sprite.kind && column >= 0 && row >= 0 && column < columns && row < rows) {
+          const x = columns > 1 ? column * 100 / (columns - 1) : 0;
+          const y = rows > 1 ? row * 100 / (rows - 1) : 0;
+          const style = 'background-image:url(' + escapeHTML(image.path) + ');background-size:' + (columns * 100) + '% ' + (rows * 100) + '%;background-position:' + x.toFixed(6) + '% ' + y.toFixed(6) + '%;aspect-ratio:' + tileWidth + '/' + tileHeight;
+          const spriteImage = '<div class="project-visual-sprite" style="' + style + '" role="img" aria-label="' + escapeHTML(alt) + '"></div>';
+          return '<figure class="' + figureClass + '">' + spriteImage + sourceLink + '</figure>';
+        }
+      }
+      return '<figure class="' + figureClass + '"><img src="' + escapeHTML(image.path) + '" alt="' + escapeHTML(alt) + '" width="' + width + '" height="' + height + '" loading="lazy" decoding="async">' + sourceLink + '</figure>';
     }
     const name = fullName.split("/").pop() || fullName;
     const initials = name.slice(0, 2).toUpperCase();
@@ -516,11 +542,6 @@
       '</article>';
   }
 
-  function sponsorMarkup() {
-    const t = text();
-    return '<div class="sponsor sponsor-slot"><div><strong>' + escapeHTML(activeLocale === "en" ? "Sponsor space" : "Sponsor alanı") + '</strong><p>' + escapeHTML(activeLocale === "en" ? "No active sponsor." : "Henüz aktif sponsor yok.") + '</p></div><a class="btn" href="/sponsor.html">' + escapeHTML(t.footerSponsor) + ' ↗</a></div>';
-  }
-
   function updateWeightsUI() {
     let rawTotal = FACTORS.reduce((sum, factor) => {
       const input = document.getElementById(factor.input);
@@ -553,8 +574,8 @@
       if (selectedLanguage !== "all" && languageValue(repo) !== selectedLanguage) return false;
       if (selectedTopic !== "all" && !topics.includes(selectedTopic)) return false;
       if (tokens.length) {
-        const searchable = [repo.full_name, repo.description, repo.language, repo.license, ...topics]
-          .filter(Boolean).join(" ").toLocaleLowerCase(activeLocale === "en" ? "en-GB" : "tr-TR");
+        const searchable = normalizeSearch([repo.full_name, repo.description, repo.language, repo.license, ...topics]
+          .filter(Boolean).join(" "));
         if (!tokens.every((token) => searchable.includes(token))) return false;
       }
       return true;
@@ -572,7 +593,6 @@
     const rendered = [];
     scored.forEach((item, index) => {
       rendered.push(cardMarkup(item.repo, index, query));
-      if ([3, 6, 9].includes(index + 1)) rendered.push(sponsorMarkup());
     });
     list.innerHTML = rendered.join("");
     if (countNode) countNode.textContent = text().resultCount(filtered.length);

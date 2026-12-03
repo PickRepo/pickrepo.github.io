@@ -10,6 +10,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'site' / 'data'
+SPONSORS_FILE = DATA / 'sponsors.json'
 HEADERS = {'User-Agent': 'PickRepo-static-catalog', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
 if os.environ.get('GITHUB_TOKEN'):
     HEADERS['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
@@ -43,6 +44,12 @@ def main():
     for name in guides:
         if name not in repos:
             repos[name] = clean(get('repos/' + name))
+    if SPONSORS_FILE.exists():
+        sponsor_config = json.loads(SPONSORS_FILE.read_text(encoding='utf-8'))
+        featured = str(sponsor_config.get('featured') or '').strip() if sponsor_config.get('payment_verified') is True else ''
+        if featured:
+            sponsor = clean(get('repos/' + featured))
+            repos[sponsor['full_name'].lower()] = sponsor
     output = {'updatedAt': now.isoformat(), 'source': 'GitHub REST API', 'views': views, 'incompleteViews': incomplete, 'repos': repos}
     tmp = DATA / 'catalog.next.json'
     tmp.write_text(json.dumps(output, ensure_ascii=False, separators=(',', ':')) + '\n')
