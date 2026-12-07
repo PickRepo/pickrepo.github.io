@@ -50,3 +50,7 @@
 ## QA target
 
 Check desktop, tablet and 320px/390px phone layouts; English and Turkish; keyboard focus; reduced motion; search/filter/sort/weight interactions; all local routes and images; horizontal overflow; JavaScript errors; and WCAG AA accessibility. Keep the output static and avoid runtime requests to image or font CDNs.
+
+## Design review provenance
+
+The staged UI review was informed by [Unslop](https://github.com/heydamir/unslop), by Damir Sokolovsky (`@heydamir`), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The review applies its general audit-and-iteration approach to PickRepo; no skill files are installed or vendored. See [`UNSLOP-REVIEW.md`](UNSLOP-REVIEW.md) for the audit, design passes, and verification record.

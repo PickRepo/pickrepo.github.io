@@ -36,13 +36,13 @@
       viewsLabel: "Keşif listeleri",
       localeGroupLabel: "Arayüz dili",
       toolsLabel: "Proje arama ve filtreleri",
-      heroEyebrow: "GitHub depoları için bağımsız keşif atlası",
-      heroHeadline: "Açık kaynakta kendine yeni bir rota bul.",
-      heroCurrentLabel: "Şu an gösterilen liste",
+      heroEyebrow: "Bağımsız GitHub proje rehberi",
+      heroHeadline: "GitHub projelerini bul. Sinyallerini karşılaştır.",
+      heroCurrentLabel: "Gösterilen liste",
       heroRecordLabel: catalog.sponsorActive === true ? "Sponsorlu proje" : "Örnek proje",
       heroBrowse: "Projeleri keşfet",
-      heroNote: "Günlük yenilenir. Puan tercihin bu tarayıcıda kalır.",
-      heroCatalogue: Object.keys(views).length + " keşif listesi, " + Object.keys(repos).length + " herkese açık depo ve " + Object.keys(guideSlugs).length + " kaynaklı rehber.",
+      heroNote: "Listeler günde bir yenilenir. Puan ayarı bu tarayıcıda kalır.",
+      heroCatalogue: Object.keys(repos).length + " depo · " + Object.keys(views).length + " liste · " + Object.keys(guideSlugs).length + " kaynaklı rehber",
       views: { trending: "Yükselenler", popular: "Popüler", alltime: "Tüm zamanlar", early: "Erken keşif", guides: "Kaynaklı rehberler" },
       viewDescriptions: {
         trending: "Son 7 günde oluşturulan herkese açık depolar; toplam yıldız sayısına göre sıralanır. Haftalık yıldız artışı ölçülmez.",
@@ -112,13 +112,13 @@
       viewsLabel: "Discovery lists",
       localeGroupLabel: "Interface language",
       toolsLabel: "Search and filter projects",
-      heroEyebrow: "An independent guide to public GitHub projects.",
-      heroHeadline: "Find your next open-source project.",
-      heroCurrentLabel: "Now showing",
+      heroEyebrow: "Independent guide to public GitHub projects",
+      heroHeadline: "Find GitHub projects. Compare the signals.",
+      heroCurrentLabel: "Current list",
       heroRecordLabel: catalog.sponsorActive === true ? "Sponsored project" : "Example project",
       heroBrowse: "Explore projects",
-      heroNote: "Updated daily. Your score settings stay in this browser.",
-      heroCatalogue: Object.keys(views).length + " discovery lists, " + Object.keys(repos).length + " public repositories and " + Object.keys(guideSlugs).length + " source-based guides.",
+      heroNote: "Lists refresh daily. Score settings stay in this browser.",
+      heroCatalogue: Object.keys(repos).length + " repositories · " + Object.keys(views).length + " lists · " + Object.keys(guideSlugs).length + " source-based guides",
       views: { trending: "Trending", popular: "Popular", alltime: "All-time stars", early: "Early finds", guides: "Source-based guides" },
       viewDescriptions: {
         trending: "Public repositories created in the last 7 days, sorted by total stars. Weekly star growth is not measured.",
@@ -442,12 +442,6 @@
     return '<span class="star"><span class="star-icon" aria-hidden="true">★</span> ' + stars.toLocaleString(activeLocale === "en" ? "en-US" : "tr-TR") + '</span>';
   }
 
-  function hashHue(value) {
-    let hash = 0;
-    for (let i = 0; i < value.length; i += 1) hash = (hash * 31 + value.charCodeAt(i)) >>> 0;
-    return hash % 360;
-  }
-
   function visualMarkup(repo) {
     const fullName = String(repo.full_name || "");
     const image = media[fullName.toLowerCase()];
@@ -479,12 +473,12 @@
     }
     const name = fullName.split("/").pop() || fullName;
     const initials = name.slice(0, 2).toUpperCase();
-    const hue = hashHue(fullName);
     const language = repo.language || t.unspecified;
-    return '<figure class="project-visual"><div class="project-visual-art" style="--visual-hue:' + hue + '" role="img" aria-label="' + escapeHTML(fullName + " " + t.artLabel) + '">' +
-      '<div class="art-orbit" aria-hidden="true"></div><div class="art-window" aria-hidden="true"><div class="art-window-bar"><i></i><i></i><i></i></div>' +
-      '<div class="art-window-content"><span class="art-glyph">' + escapeHTML(initials) + '</span><span class="art-lines"><i></i><i></i><i></i></span></div></div>' +
-      '<div class="art-caption"><strong>' + escapeHTML(name) + '</strong><span>' + escapeHTML(language) + '</span></div></div><figcaption>' + escapeHTML(t.illustrationCaption) + '</figcaption></figure>';
+    return '<figure class="project-visual"><div class="project-visual-art" role="img" aria-label="' + escapeHTML(fullName + " " + t.artLabel) + '">' +
+      '<span class="art-glyph" aria-hidden="true">' + escapeHTML(initials) + '</span>' +
+      '<span class="art-rule" aria-hidden="true"></span>' +
+      '<span class="art-caption"><strong>' + escapeHTML(name) + '</strong><span>' + escapeHTML(language) + '</span></span></div>' +
+      '<figcaption>' + escapeHTML(t.illustrationCaption) + '</figcaption></figure>';
   }
 
   function cardMarkup(repo, index, searchQuery) {
