@@ -29,7 +29,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install image-atlas build dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+
       - name: Refresh repository lists from the public GitHub API
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/update-catalog.py
 
       - name: Find official repository images
@@ -47,8 +52,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./site
-      - name: Install image-atlas build dependency
-        run: python -m pip install --disable-pip-version-check Pillow
 
   deploy:
     environment:
